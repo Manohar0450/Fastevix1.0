@@ -34,7 +34,7 @@ export async function GET(req: Request) {
     const email = searchParams.get('email');
     const role = searchParams.get('role');
 
-    const canApprove = ['cofounder', 'ceo', 'hr', 'manager'].includes((role || '').toLowerCase());
+    const canApprove = ['cofounder', 'ceo'].includes((role || '').toLowerCase());
     const filter: Record<string, any> = canApprove ? {} : email ? { employeeEmail: email } : {};
     const leaves = await LeaveModel.find(filter).sort({ createdAt: -1 }).lean();
     return NextResponse.json(leaves);
@@ -67,6 +67,10 @@ export async function PATCH(req: Request) {
   try {
     await connectDB();
     const body = await req.json();
+    const reviewerRole = (body.reviewerRole || '').toLowerCase();
+    if (!['cofounder', 'ceo'].includes(reviewerRole)) {
+      return NextResponse.json({ error: 'Only CEO or Co-Founder can approve or reject leaves.' }, { status: 403 });
+    }
     const updated = await LeaveModel.findByIdAndUpdate(
       body.id,
       { status: body.status, reviewedBy: body.reviewedBy || 'Co-Founder' },

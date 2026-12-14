@@ -46,7 +46,7 @@ export default function LeavesPage() {
     }
   }, []);
 
-  const canApprove = user && ['cofounder', 'ceo', 'hr', 'manager'].includes(user.role);
+  const canApprove = user && ['cofounder', 'ceo'].includes((user.role || '').toLowerCase());
 
   const handleApplyLeave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,7 +82,7 @@ export default function LeavesPage() {
     await fetch('/api/leaves', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id, status, reviewedBy: user.name }),
+      body: JSON.stringify({ id, status, reviewedBy: user.name, reviewerRole: user.role }),
     });
     await loadLeaves(user);
   };
