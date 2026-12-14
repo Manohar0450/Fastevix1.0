@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Bell,
-  CalendarCheck,
   Database,
   FileText,
   FolderLock,
@@ -14,7 +13,6 @@ import {
   Menu,
   Receipt,
   Users,
-  Wallet,
   X,
 } from 'lucide-react';
 
@@ -83,12 +81,10 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
   const navItems = [
     { label: 'Command Center', href: '/portal', icon: LayoutDashboard, show: true },
-    { label: 'Co-Founder Master DB', href: '/portal/admin', icon: Database, show: isCoFounder && false },
-    { label: 'Offer Letters & Approval', href: '/portal/offer-letters', icon: FileText, show: canOffers && false },
-    { label: 'Billing & GST (QS9400)', href: '/portal/billing', icon: Receipt, show: canBilling && true },
+    { label: 'Co-Founder Master DB', href: '/portal/admin', icon: Database, show: isCoFounder },
+    { label: 'Offer Letters & Approval', href: '/portal/offer-letters', icon: FileText, show: canOffers },
+    { label: 'Billing & GST (QS9400)', href: '/portal/billing', icon: Receipt, show: canBilling },
     { label: 'Employees & Profile', href: '/portal/employees', icon: Users, show: true },
-    { label: 'Attendance & Leaves', href: '/portal/attendance', icon: CalendarCheck, show: true },
-    { label: 'Payroll & Payslips', href: '/portal/payroll', icon: Wallet, show: true },
     { label: 'Operations & Vault', href: '/portal/operations', icon: FolderLock, show: true },
   ].filter((item) => item.show);
 
