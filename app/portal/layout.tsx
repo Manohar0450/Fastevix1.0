@@ -85,11 +85,14 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
   const isCoFounder = user.role === 'cofounder' || user.role === 'ceo';
   const unreadCount = notifications.filter((n) => !n.read).length;
 
+    const canBilling = ['cofounder', 'ceo', 'finance', 'manager'].includes(user.role);
+  const canOffers = ['cofounder', 'ceo', 'hr', 'manager'].includes(user.role);
+
   const navItems = [
     { label: 'Command Center', href: '/portal', icon: LayoutDashboard, show: true },
-    { label: 'Co-Founder Master DB', href: '/portal/admin', icon: Database, show: isCoFounder },
-    { label: 'Offer Letters & Approval', href: '/portal/offer-letters', icon: FileText, show: true },
-    { label: 'Billing & GST (QS9400)', href: '/portal/billing', icon: Receipt, show: true },
+    { label: 'Co-Founder Master DB', href: '/portal/admin', icon: Database, show: isCoFounder && false },
+    { label: 'Offer Letters & Approval', href: '/portal/offer-letters', icon: FileText, show: canOffers && false },
+    { label: 'Billing & GST (QS9400)', href: '/portal/billing', icon: Receipt, show: canBilling && true },
     { label: 'Employees & Profile', href: '/portal/employees', icon: Users, show: true },
     { label: 'Attendance & Leaves', href: '/portal/attendance', icon: CalendarCheck, show: true },
     { label: 'Payroll & Payslips', href: '/portal/payroll', icon: Wallet, show: true },
