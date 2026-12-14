@@ -36,7 +36,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     loadNotifs();
   }
 
-  if (loading || !user) return <div className="flex min-h-screen items-center justify-center bg-[#09090B] text-sm text-zinc-400">Verifying Session...</div>;
+  if (loading || !user) return <div className="relative flex min-h-screen w-full overflow-x-hidden bg-[#09090b] text-zinc-100">Verifying Session...</div>;
 
   const isCoFounder = user.role === 'cofounder';
   const unreadCount = notifs.filter((n) => !n.read).length;
@@ -54,7 +54,24 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
   return (
     <div className="flex min-h-screen bg-[#09090B] text-white">
-      <aside className="flex w-64 flex-col justify-between border-r border-zinc-800 bg-[#111115] p-4 print:hidden">
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs md:hidden"
+        />
+      )}
+      <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-zinc-800/90 bg-[#0d0d11] transition-all duration-300 ease-in-out md:static ${sidebarOpen ? 'w-64 translate-x-0' : 'w-64 -translate-x-full md:w-0 md:overflow-hidden md:border-r-0'}`}>
+        <div className="flex items-center justify-between border-b border-zinc-800/80 px-4 py-3.5 md:hidden">
+          <span className="text-xs font-bold uppercase tracking-wider text-red-500">Fastevix Menu</span>
+          <button
+            type="button"
+            aria-label="Close Sidebar"
+            onClick={() => setSidebarOpen(false)}
+            className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
         <div>
           <Link href="/" className="mb-6 flex items-center gap-2.5 px-2 pt-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 text-xs font-black">FS</div>
@@ -67,7 +84,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             {nav.filter((i) => i.show).map((item) => {
               const Icon = item.icon;
               return (
-                <Link key={item.href} href={item.href} className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-semibold ${pathname === item.href ? 'bg-red-600 text-white' : 'text-zinc-400 transition-all duration-200 hover:translate-x-1 hover:bg-zinc-800/70 hover:text-white'}`}>
+                <Link key={item.href} href={item.href} className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-semibold ${pathname === item.href ? 'bg-red-600 text-white' : 'text-zinc-400 transition-all duration-200 hover:translate-x-1 hover:bg-zinc-800/70 hover:text-white'}`} onClick={() => { if (window.innerWidth < 768) setSidebarOpen(false); }}>
                   <Icon className="h-4 w-4" /> {item.label}
                 </Link>
               );
@@ -121,7 +138,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             )}
           </div>
         )}
-        <main className="flex-1 overflow-x-hidden p-4 sm:p-6 md:p-8 animate-fade-up">{children}</main>
+        <main className="min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 md:p-8 animate-fade-up">{children}</main>
       </div>
     </div>
   );
