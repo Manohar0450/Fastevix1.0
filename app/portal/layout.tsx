@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Bell,
+  CalendarCheck,
   Database,
   FileText,
   FolderLock,
@@ -39,12 +40,27 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
 
   useEffect(() => {
+    const forceExitToMain = () => {
+      try {
+        (window as any).__FASTEVIX_TAB_AUTH__ = false;
+        sessionStorage.removeItem('fastevix_user');
+        localStorage.removeItem('fastevix_user');
+        window.history.replaceState(null, '', '/');
+      } catch {}
+      setUser(null);
+      router.replace('/');
+    };
+
+    // If page was reloaded (in-memory tab flag is false/missing), redirect immediately to main page
+    const isTabAuthenticated = Boolean((window as any).__FASTEVIX_TAB_AUTH__);
+    const raw = sessionStorage.getItem('fastevix_user');
+
+    if (!isTabAuthenticated || !raw) {
+      forceExitToMain();
+      return;
+    }
+
     try {
-      const raw = localStorage.getItem('fastevix_user');
-      if (!raw) {
-        router.push('/login');
-        return;
-      }
       const parsed = JSON.parse(raw);
       setUser(parsed);
 
@@ -57,21 +73,44 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
           .catch(() => {});
       }
     } catch {
-      router.push('/login');
+      forceExitToMain();
+      return;
     }
+
+    // Prevent browser Back button or bfcache from restoring logged-in portal screens
+    const handlePageShow = (e: PageTransitionEvent) => {
+      if (e.persisted || !(window as any).__FASTEVIX_TAB_AUTH__) {
+        forceExitToMain();
+      }
+    };
+
+    const handlePopState = () => {
+      if (!window.location.pathname.startsWith('/portal')) {
+        forceExitToMain();
+      }
+    };
+
+    window.addEventListener('pageshow', handlePageShow);
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('pageshow', handlePageShow);
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, [router]);
 
   const handleLogout = () => {
-    localStorage.removeItem('fastevix_user');
-    router.push('/login');
+    try {
+      (window as any).__FASTEVIX_TAB_AUTH__ = false;
+      sessionStorage.removeItem('fastevix_user');
+      localStorage.removeItem('fastevix_user');
+      window.history.replaceState(null, '', '/');
+    } catch {}
+    setUser(null);
+    router.replace('/');
   };
 
   if (!user) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#09090b] text-sm text-zinc-400">
-        Loading Fastevix Command Center...
-      </div>
-    );
+    return null;
   }
 
   const isCoFounder = user.role === 'cofounder' || user.role === 'ceo';
@@ -83,6 +122,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     { label: 'Command Center', href: '/portal', icon: LayoutDashboard, show: true },
     { label: 'Co-Founder Master DB', href: '/portal/admin', icon: Database, show: isCoFounder },
     { label: 'Offer Letters & Approval', href: '/portal/offer-letter', icon: FileText, show: canOffers },
+    { label: 'Leaves & Approvals', href: '/portal/leaves', icon: CalendarCheck, show: true },
     { label: 'Billing & GST (QS9400)', href: '/portal/billing', icon: Receipt, show: canBilling },
     { label: 'Employees & Profile', href: '/portal/employees', icon: Users, show: true },
     { label: 'Operations & Vault', href: '/portal/operations', icon: FolderLock, show: true },
@@ -103,7 +143,11 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
         }`}
       >
         <div className="flex items-center justify-between border-b border-zinc-800/90 px-5 py-4">
-          <Link href="/" className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex items-center gap-2.5 text-left"
+          >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 text-xs font-black text-white">
               FS
             </span>
@@ -113,7 +157,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
                 {user.role} Portal
               </div>
             </div>
-          </Link>
+          </button>
           <button
             type="button"
             aria-label="Close Sidebar"
@@ -230,12 +274,13 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
               </div>
             )}
 
-            <Link
-              href="/"
-              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:border-zinc-700 hover:text-white"
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:border-red-600/60 hover:text-white"
             >
-              Public Site
-            </Link>
+              Exit to Main
+            </button>
           </div>
         </header>
 
