@@ -60,7 +60,13 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
           className="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs md:hidden"
         />
       )}
-      <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-zinc-800/90 bg-[#0d0d11] transition-all duration-300 ease-in-out md:static ${sidebarOpen ? 'w-64 translate-x-0' : 'w-64 -translate-x-full md:w-0 md:overflow-hidden md:border-r-0'}`}>
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-xs md:hidden"
+        />
+      )}
+      <aside className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-zinc-800/90 bg-[#0d0d11] transition-transform duration-300 md:static md:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex items-center justify-between border-b border-zinc-800/80 px-4 py-3.5 md:hidden">
           <span className="text-xs font-bold uppercase tracking-wider text-red-500">Fastevix Menu</span>
           <button

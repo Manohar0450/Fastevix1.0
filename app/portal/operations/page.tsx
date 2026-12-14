@@ -41,11 +41,11 @@ export default function OperationsPage() {
         ))}
       </div>
       {tab === 'vault' && (
-        <div className="grid gap-2 rounded-2xl border border-zinc-800 bg-[#111115] p-5 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2 rounded-2xl border border-zinc-800 bg-[#111115] p-5 sm:grid-cols-1 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {TEMPLATES.map((tpl) => <div key={tpl} className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2 text-xs text-zinc-300">{tpl}</div>)}
         </div>
       )}
-      <form onSubmit={add} className="grid gap-3 rounded-xl border border-zinc-800 bg-[#111115] p-4 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <form onSubmit={add} className="grid gap-3 rounded-xl border border-zinc-800 bg-[#111115] p-4 sm:grid-cols-1 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <input required placeholder={`New ${tab} record...`} value={title} onChange={(e) => setTitle(e.target.value)} className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2 text-xs" />
         <input placeholder="Details / Notes" value={details} onChange={(e) => setDetails(e.target.value)} className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2 text-xs" />
         <button type="submit" className="rounded-lg bg-red-600 px-4 py-2 text-xs font-bold">Save to MongoDB</button>

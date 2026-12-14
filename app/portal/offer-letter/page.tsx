@@ -121,14 +121,14 @@ export default function OfferLetterStudioPage() {
       {msg && <div className="rounded-lg border border-red-600/40 bg-red-600/15 p-3 text-xs text-red-200 print:hidden">{msg}</div>}
 
       {canCreate && (
-        <div className="grid gap-4 sm:p-8 lg:grid-cols-1 sm:grid-cols-2">
+        <div className="grid gap-4 sm:p-8 lg:grid-cols-1 sm:grid-cols-1 sm:grid-cols-2">
           <div className="space-y-4 rounded-2xl border border-zinc-800 bg-[#111115] p-6 print:hidden">
             <h2 className="text-xs font-bold uppercase text-red-400">Candidate & Package Fields</h2>
             <input value={form.candidateName} onChange={(e) => setForm({ ...form, candidateName: e.target.value })} placeholder="Candidate Name" className="w-full rounded-lg border border-zinc-800 bg-[#09090B] px-4 py-2.5 text-sm" />
             <input value={form.candidateEmail} onChange={(e) => setForm({ ...form, candidateEmail: e.target.value })} placeholder="Personal Email" className="w-full rounded-lg border border-zinc-800 bg-[#09090B] px-4 py-2.5 text-sm" />
             <input value={form.roleTitle} onChange={(e) => setForm({ ...form, roleTitle: e.target.value })} placeholder="Designation / Role" className="w-full rounded-lg border border-zinc-800 bg-[#09090B] px-4 py-2.5 text-sm" />
             <input value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} placeholder="Department" className="w-full rounded-lg border border-zinc-800 bg-[#09090B] px-4 py-2.5 text-sm" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-1 sm:grid-cols-2 gap-4">
               <input type="date" value={form.joiningDate} onChange={(e) => setForm({ ...form, joiningDate: e.target.value })} className="rounded-lg border border-zinc-800 bg-[#09090B] px-4 py-2.5 text-sm" />
               <input type="number" value={form.annualCTC} onChange={(e) => setForm({ ...form, annualCTC: Number(e.target.value) })} placeholder="Annual CTC (INR)" className="rounded-lg border border-zinc-800 bg-[#09090B] px-4 py-2.5 text-sm" />
             </div>
@@ -191,7 +191,7 @@ export default function OfferLetterStudioPage() {
               </div>
 
               {provisioningId === o._id && o.status === 'Approved' && (
-                <form onSubmit={submitProvision} className="grid gap-3 border-t border-zinc-800 pt-3 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+                <form onSubmit={submitProvision} className="grid gap-3 border-t border-zinc-800 pt-3 sm:grid-cols-1 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
                   <input required type="email" placeholder="name@fastevix" value={mailForm.corporateEmail} onChange={(e) => setMailForm({ ...mailForm, corporateEmail: e.target.value })} className="rounded-lg border border-zinc-700 bg-[#111115] px-3 py-2 text-xs" />
                   <input required type="password" placeholder="Initial Login Password" value={mailForm.password} onChange={(e) => setMailForm({ ...mailForm, password: e.target.value })} className="rounded-lg border border-zinc-700 bg-[#111115] px-3 py-2 text-xs" />
                   <select value={mailForm.role} onChange={(e) => setMailForm({ ...mailForm, role: e.target.value })} className="rounded-lg border border-zinc-700 bg-[#111115] px-3 py-2 text-xs">
