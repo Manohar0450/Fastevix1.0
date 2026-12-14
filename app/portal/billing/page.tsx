@@ -22,7 +22,7 @@ export default function BillingPage() {
 
   useEffect(() => { load(); }, [load]);
 
-  if (!allowed) return <div className="rounded-2xl border border-red-600/40 bg-red-600/10 p-8 text-center"><ShieldAlert className="mx-auto h-10 w-10 text-red-500" /><h1 className="mt-3 text-xl font-black">403 — Restricted Billing (QS9400)</h1></div>;
+  if (!allowed) return <div className="rounded-2xl border border-red-600/40 bg-red-600/10 p-4 sm:p-8 text-center"><ShieldAlert className="mx-auto h-10 w-10 text-red-500" /><h1 className="mt-3 text-xl font-black">403 — Restricted Billing (QS9400)</h1></div>;
 
   async function createInv(e: React.FormEvent) {
     e.preventDefault();
@@ -56,7 +56,7 @@ export default function BillingPage() {
           <button type="submit" className="inline-flex items-center justify-center gap-1 rounded-lg bg-red-600 px-4 py-2 text-xs font-bold"><Plus className="h-4 w-4" /> Issue (+18% GST)</button>
         </form>
         <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-[#111115]">
-          <table className="w-full text-left text-xs">
+          <table className="min-w-[640px] w-full text-left text-xs">
             <thead className="border-b border-zinc-800 bg-[#09090B] text-zinc-400">
               <tr><th className="p-4">Invoice #</th><th className="p-4">Client</th><th className="p-4">Base (Editable by CEO/Co-Founder)</th><th className="p-4">GST (18%)</th><th className="p-4">Total</th><th className="p-4">Status</th><th className="p-4">Actions</th></tr>
             </thead>
@@ -92,7 +92,7 @@ export default function BillingPage() {
           <div className="mt-6 text-sm space-y-2">
             <p><strong>Billed To:</strong> {selectedInv.clientName} (GSTIN: {selectedInv.clientGSTIN || 'URP'})</p>
             <p><strong>Service:</strong> {selectedInv.serviceDescription}</p>
-            <table className="w-full border-collapse border border-zinc-400 mt-4 text-xs">
+            <table className="min-w-[640px] w-full border-collapse border border-zinc-400 mt-4 text-xs">
               <thead><tr className="bg-zinc-100"><th className="border p-2">Base Amount</th><th className="border p-2">GST (18%)</th><th className="border p-2">Grand Total</th></tr></thead>
               <tbody><tr><td className="border p-2">₹{selectedInv.baseAmount.toLocaleString('en-IN')}</td><td className="border p-2">₹{selectedInv.gstAmount.toLocaleString('en-IN')}</td><td className="border p-2 font-bold">₹{selectedInv.totalAmount.toLocaleString('en-IN')}</td></tr></tbody>
             </table>

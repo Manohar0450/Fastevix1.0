@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, ShieldAlert, FileSignature, ReceiptIndianRupee, Users, CalendarClock, Wallet, Briefcase, LogOut, Bell, Check } from 'lucide-react';
+import { LayoutDashboard, ShieldAlert, FileSignature, ReceiptIndianRupee, Users, CalendarClock, Wallet, Briefcase, LogOut, Menu, X, Bell, Check } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 
 interface Notif { _id: string; title: string; message: string; link: string; read: boolean; createdAt: string; }
@@ -96,7 +96,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             </button>
 
             {openBell && (
-              <div className="animate-fade-up absolute right-8 top-14 z-50 w-96 rounded-2xl border border-zinc-800 bg-[#111115] p-4 shadow-2xl">
+              <div className="animate-fade-up absolute right-8 top-14 z-50 right-4 w-[calc(100vw-2rem)] sm:right-8 sm:w-96 rounded-2xl border border-zinc-800 bg-[#111115] p-4 shadow-2xl">
                 <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-2">
                   <span className="text-xs font-black uppercase text-red-400">Approval Notifications</span>
                   {unreadCount > 0 && (
@@ -121,7 +121,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             )}
           </div>
         )}
-        <main className="flex-1 p-8 animate-fade-up">{children}</main>
+        <main className="flex-1 overflow-x-hidden p-4 sm:p-6 md:p-8 animate-fade-up">{children}</main>
       </div>
     </div>
   );

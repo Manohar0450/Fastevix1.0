@@ -40,7 +40,7 @@ export default function PortalOverviewPage() {
         <h1 className="text-3xl font-black">Welcome, {user?.name}</h1>
         <p className="mt-1 text-sm text-zinc-400">Fastevix Solutions Private Limited Command Center • Role: <span className="font-bold uppercase text-red-500">{user?.role}</span></p>
       </div>
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <div className="animate-fade-up rounded-xl border border-zinc-800 bg-[#111115] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-red-600/60 hover:shadow-lg hover:shadow-red-600/10">
           <div className="flex justify-between text-xs text-zinc-400"><span>Domain</span><Globe className="h-4 w-4 text-red-500" /></div>
           
@@ -58,7 +58,7 @@ export default function PortalOverviewPage() {
       <div className="rounded-2xl border border-zinc-800 bg-[#111115] p-6 space-y-5">
         <div className="flex items-center gap-2"><Bell className="h-5 w-5 text-red-500" /><h2 className="text-lg font-bold">Company Announcements</h2></div>
         {isExec && (
-          <form onSubmit={publish} className="grid gap-3 rounded-xl border border-zinc-800 bg-[#09090B] p-4 sm:grid-cols-4">
+          <form onSubmit={publish} className="grid gap-3 rounded-xl border border-zinc-800 bg-[#09090B] p-4 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             <input required placeholder="Announcement Headline" value={title} onChange={(e) => setTitle(e.target.value)} className="rounded-lg border border-zinc-800 bg-[#111115] px-3 py-2 text-xs" />
             <input required placeholder="Message Details" value={content} onChange={(e) => setContent(e.target.value)} className="rounded-lg border border-zinc-800 bg-[#111115] px-3 py-2 text-xs" />
             <select value={priority} onChange={(e) => setPriority(e.target.value)} className="rounded-lg border border-zinc-800 bg-[#111115] px-3 py-2 text-xs">

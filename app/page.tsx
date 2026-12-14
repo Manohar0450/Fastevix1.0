@@ -35,8 +35,8 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#09090B] text-white">
       <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#09090B]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-4 sm:px-6 sm:py-4">
+          <Link href="/" className="order-2 flex items-center gap-2 sm:gap-3 md:order-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-600 font-black text-white shadow-lg shadow-red-600/30">FS</div>
             <div>
               <span className="text-lg font-extrabold tracking-tight">Fastevix Solutions Private Limited</span>
@@ -58,21 +58,21 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="bg-cyber-grid relative overflow-hidden border-b border-zinc-900 py-24">
+      <section className="bg-cyber-grid relative overflow-hidden border-b border-zinc-900 py-14 sm:py-20 md:py-24">
         <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[38rem] -translate-x-1/2 rounded-full bg-red-600/20 blur-3xl animate-glow" />
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="relative z-10 max-w-3xl animate-fade-up">
             <div className="animate-float mb-6 inline-flex items-center gap-2 rounded-full border border-red-600/40 bg-red-600/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-red-400 shadow-sm shadow-red-600/20">
               <Terminal className="h-3.5 w-3.5" /> Enterprise Software & Applied AI Studio
             </div>
-            <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
+            <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-5xl md:text-6xl">
               Precision-Engineered Software for <span className="text-red-600">High-Velocity</span> Enterprises.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-zinc-400">
               Fastevix Solutions Private Limited architects full-stack web platforms, cross-platform mobile apps, cloud infrastructure, and applied AI integrations.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a href="#proposal" className="btn-shimmer inline-flex items-center gap-2 rounded-lg bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-500 active:scale-95">
+              <a href="#proposal" className="btn-shimmer inline-flex w-full justify-center items-center gap-2 rounded-lg bg-red-600 px-6 py-3.5 sm:w-auto text-sm font-bold text-white shadow-lg shadow-red-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-500 active:scale-95">
                 Start a Project <ArrowRight className="h-4 w-4" />
               </a>
               <Link href="/login?mode=staff" className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-[#111115] px-6 py-3.5 text-sm font-semibold text-zinc-200 transition hover:border-zinc-700">
@@ -84,7 +84,7 @@ export default function HomePage() {
       </section>
 
       <section id="services" className="border-b border-zinc-900 py-20">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-red-500">Core Capabilities</p>
@@ -158,7 +158,7 @@ export default function HomePage() {
       </section>
 
             <section className="border-t border-zinc-900 py-16">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-red-500">Leadership</p>
           <h2 className="mt-2 text-2xl font-extrabold">Co-Founders — Fastevix Solutions Private Limited</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">

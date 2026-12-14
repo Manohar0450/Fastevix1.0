@@ -42,7 +42,7 @@ function LoginFormContent() {
         <Link href="/" className="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white">
           <ArrowLeft className="h-4 w-4" /> Back to Home
         </Link>
-        <div className="animate-fade-up rounded-2xl border border-zinc-800 bg-[#111115] transition-all duration-300 p-8 shadow-2xl">
+        <div className="animate-fade-up rounded-2xl border border-zinc-800 bg-[#111115] transition-all duration-300 p-5 sm:p-8 shadow-2xl">
           <div className="mb-6 grid grid-cols-2 rounded-xl border border-zinc-800 bg-[#09090B] p-1">
             <button type="button" onClick={() => { setMode('staff'); setError(''); }} className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-bold ${mode === 'staff' ? 'bg-zinc-800 text-white' : 'text-zinc-400'}`}>
               <Users className="h-4 w-4" /> Staff / Manager

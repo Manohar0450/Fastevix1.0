@@ -81,7 +81,7 @@ export default function EmployeesPage() {
           <button type="submit" className="inline-flex items-center justify-center gap-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white"><Plus className="h-3.5 w-3.5" /> Add Staff</button>
         </form>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {staff.map((m) => (
           <div key={m._id} className="rounded-xl border border-zinc-800 bg-[#111115] p-5 text-xs space-y-3">
             {editingId === m._id ? (

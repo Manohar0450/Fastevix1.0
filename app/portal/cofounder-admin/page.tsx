@@ -24,7 +24,7 @@ export default function CoFounderAdminPage() {
   useEffect(() => { loadAll(); }, [loadAll]);
 
   if (user?.role !== 'cofounder') {
-    return <div className="rounded-2xl border border-red-600/40 bg-red-600/10 p-8 text-center"><ShieldAlert className="mx-auto h-10 w-10 text-red-500" /><h1 className="mt-3 text-xl font-black">403 — Co-Founder Clearance Required</h1></div>;
+    return <div className="rounded-2xl border border-red-600/40 bg-red-600/10 p-4 sm:p-8 text-center"><ShieldAlert className="mx-auto h-10 w-10 text-red-500" /><h1 className="mt-3 text-xl font-black">403 — Co-Founder Clearance Required</h1></div>;
   }
 
   async function createUser(e: React.FormEvent) {
@@ -105,7 +105,7 @@ export default function CoFounderAdminPage() {
       )}
 
       {tab === 'announcements' && (
-        <form onSubmit={createAnn} className="grid gap-3 rounded-xl border border-zinc-800 bg-[#111115] p-5 sm:grid-cols-4">
+        <form onSubmit={createAnn} className="grid gap-3 rounded-xl border border-zinc-800 bg-[#111115] p-5 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <input required placeholder="Title" value={newAnn.title} onChange={(e) => setNewAnn({ ...newAnn, title: e.target.value })} className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2 text-xs" />
           <input required placeholder="Content" value={newAnn.content} onChange={(e) => setNewAnn({ ...newAnn, content: e.target.value })} className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2 text-xs" />
           <select value={newAnn.priority} onChange={(e) => setNewAnn({ ...newAnn, priority: e.target.value })} className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2 text-xs"><option>Normal</option><option>High</option><option>Critical</option></select>

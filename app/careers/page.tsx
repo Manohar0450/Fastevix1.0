@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 export default function CareersPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#09090B] px-6 text-center text-white">
-      <div className="w-full max-w-md animate-fade-up rounded-2xl border border-zinc-800 bg-[#111115] transition-all duration-300 p-8">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#09090B] px-4 sm:px-6 text-center text-white">
+      <div className="w-full max-w-md animate-fade-up rounded-2xl border border-zinc-800 bg-[#111115] transition-all duration-300 p-5 sm:p-8">
         <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-red-600 text-xs font-black">
           FS
         </div>
