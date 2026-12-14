@@ -1,4 +1,4 @@
-import { Schema, model, models } from 'mongoose';
+import { Schema, model, models, Model } from 'mongoose';
 
 const UserSchema = new Schema(
   {
@@ -23,4 +23,4 @@ const UserSchema = new Schema(
   { timestamps: true }
 );
 
-export const User = models.User || model('User', UserSchema);
+export const User: Model<any> = (models.User as Model<any>) || model<any>('User', UserSchema);

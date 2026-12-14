@@ -1,4 +1,4 @@
-import { Schema, model, models } from 'mongoose';
+import { Schema, model, models, Model } from 'mongoose';
 
 const OfferLetterSchema = new Schema(
   {
@@ -24,4 +24,4 @@ const OfferLetterSchema = new Schema(
   { timestamps: true }
 );
 
-export const OfferLetter = models.OfferLetter || model('OfferLetter', OfferLetterSchema);
+export const OfferLetter: Model<any> = (models.OfferLetter as Model<any>) || model<any>('OfferLetter', OfferLetterSchema);

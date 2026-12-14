@@ -3,12 +3,12 @@ import { connectDB } from '@/lib/mongodb';
 import { Service } from '@/models/Service';
 
 const DEFAULT_SERVICES = [
-  { title: 'Custom Web & Full-Stack Platforms', category: 'Web Engineering', description: 'High-throughput Next.js, React, and Node.js applications built for scale.', deliverables: ['App Router Architecture', 'MongoDB / PostgreSQL', 'Vercel Edge'], startingPriceINR: 'INR 1,20,000' },
-  { title: 'Cross-Platform Mobile Engineering', category: 'Mobile Apps', description: 'Production iOS and Android apps built with Flutter and React Native.', deliverables: ['Play Store & App Store Launch', 'Offline Sync', 'Biometric Auth'], startingPriceINR: 'INR 1,50,000' },
-  { title: 'Cloud Infrastructure & DevOps', category: 'Cloud & SRE', description: 'Automated CI/CD pipelines, Docker/Kubernetes orchestration, and AWS/Vercel deployments.', deliverables: ['GitHub Actions CI/CD', 'Containers', '24/7 Telemetry'], startingPriceINR: 'INR 85,000' },
-  { title: 'Applied AI & ML Integrations', category: 'Artificial Intelligence', description: 'Custom LLM agents, RAG pipelines, and predictive analytics embedded in your workflows.', deliverables: ['Vector Search & RAG', 'Document AI', 'Custom APIs'], startingPriceINR: 'INR 1,80,000' },
-  { title: 'Enterprise ERP & HR Portals', category: 'Enterprise Systems', description: 'Role-based internal portals covering payroll, GST billing, attendance, and vaults.', deliverables: ['RBAC Security', 'GST & Payroll', 'Audit Trails'], startingPriceINR: 'INR 2,10,000' },
-  { title: 'API Architecture & Security Audits', category: 'Cybersecurity & APIs', description: 'Hardened REST & GraphQL gateways, encryption audits, and access controls.', deliverables: ['OWASP Hardening', 'Rate Limiting', 'Load Testing'], startingPriceINR: 'INR 75,000' },
+  { title: 'Custom Web & Full-Stack Platforms', category: 'Web Engineering', description: 'High-throughput Next.js, React, and Node.js applications built for scale.', deliverables: ['App Router Architecture', 'MongoDB / PostgreSQL', 'Vercel Edge'], startingPriceINR: 'INR 1,20,000', active: true },
+  { title: 'Cross-Platform Mobile Engineering', category: 'Mobile Apps', description: 'Production iOS and Android apps built with Flutter and React Native.', deliverables: ['Play Store & App Store Launch', 'Offline Sync', 'Biometric Auth'], startingPriceINR: 'INR 1,50,000', active: true },
+  { title: 'Cloud Infrastructure & DevOps', category: 'Cloud & SRE', description: 'Automated CI/CD pipelines, Docker/Kubernetes orchestration, and AWS/Vercel deployments.', deliverables: ['GitHub Actions CI/CD', 'Containers', '24/7 Telemetry'], startingPriceINR: 'INR 85,000', active: true },
+  { title: 'Applied AI & ML Integrations', category: 'Artificial Intelligence', description: 'Custom LLM agents, RAG pipelines, and predictive analytics embedded in your workflows.', deliverables: ['Vector Search & RAG', 'Document AI', 'Custom APIs'], startingPriceINR: 'INR 1,80,000', active: true },
+  { title: 'Enterprise ERP & HR Portals', category: 'Enterprise Systems', description: 'Role-based internal portals covering payroll, GST billing, attendance, and vaults.', deliverables: ['RBAC Security', 'GST & Payroll', 'Audit Trails'], startingPriceINR: 'INR 2,10,000', active: true },
+  { title: 'API Architecture & Security Audits', category: 'Cybersecurity & APIs', description: 'Hardened REST & GraphQL gateways, encryption audits, and access controls.', deliverables: ['OWASP Hardening', 'Rate Limiting', 'Load Testing'], startingPriceINR: 'INR 75,000', active: true },
 ];
 
 export async function GET() {

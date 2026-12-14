@@ -1,4 +1,4 @@
-import { Schema, model, models } from 'mongoose';
+import { Schema, model, models, Model } from 'mongoose';
 const OperationRecordSchema = new Schema({
   moduleType: { type: String, enum: ['attendance', 'leave', 'recruitment', 'vault', 'asset', 'reimbursement', 'offboarding'], required: true },
   title: { type: String, required: true },
@@ -8,4 +8,4 @@ const OperationRecordSchema = new Schema({
   status: { type: String, default: 'Active' },
   version: { type: String, default: 'v1.0' },
 }, { timestamps: true });
-export const OperationRecord = models.OperationRecord || model('OperationRecord', OperationRecordSchema);
+export const OperationRecord: Model<any> = (models.OperationRecord as Model<any>) || model<any>('OperationRecord', OperationRecordSchema);

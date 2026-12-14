@@ -1,4 +1,4 @@
-import { Schema, model, models } from 'mongoose';
+import { Schema, model, models, Model } from 'mongoose';
 
 const NotificationSchema = new Schema(
   {
@@ -12,4 +12,4 @@ const NotificationSchema = new Schema(
   { timestamps: true }
 );
 
-export const Notification = models.Notification || model('Notification', NotificationSchema);
+export const Notification: Model<any> = (models.Notification as Model<any>) || model<any>('Notification', NotificationSchema);

@@ -1,4 +1,4 @@
-import { Schema, model, models } from 'mongoose';
+import { Schema, model, models, Model } from 'mongoose';
 const InquirySchema = new Schema({
   clientName: { type: String, required: true, trim: true },
   clientEmail: { type: String, required: true, trim: true },
@@ -8,4 +8,4 @@ const InquirySchema = new Schema({
   message: { type: String, required: true },
   status: { type: String, enum: ['New', 'In Review', 'Proposal Sent', 'Closed'], default: 'New' },
 }, { timestamps: true });
-export const Inquiry = models.Inquiry || model('Inquiry', InquirySchema);
+export const Inquiry: Model<any> = (models.Inquiry as Model<any>) || model<any>('Inquiry', InquirySchema);

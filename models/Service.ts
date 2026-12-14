@@ -1,4 +1,4 @@
-import { Schema, model, models } from 'mongoose';
+import { Schema, model, models, Model } from 'mongoose';
 const ServiceSchema = new Schema({
   title: { type: String, required: true, trim: true },
   category: { type: String, required: true, trim: true },
@@ -7,4 +7,4 @@ const ServiceSchema = new Schema({
   startingPriceINR: { type: String, default: 'Custom Quote' },
   active: { type: Boolean, default: true },
 }, { timestamps: true });
-export const Service = models.Service || model('Service', ServiceSchema);
+export const Service: Model<any> = (models.Service as Model<any>) || model<any>('Service', ServiceSchema);
