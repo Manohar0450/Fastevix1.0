@@ -82,7 +82,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
   const navItems = [
     { label: 'Command Center', href: '/portal', icon: LayoutDashboard, show: true },
     { label: 'Co-Founder Master DB', href: '/portal/admin', icon: Database, show: isCoFounder },
-    { label: 'Offer Letters & Approval', href: '/portal/offer-letters', icon: FileText, show: canOffers },
+    { label: 'Offer Letters & Approval', href: '/portal/offer-letter', icon: FileText, show: canOffers },
     { label: 'Billing & GST (QS9400)', href: '/portal/billing', icon: Receipt, show: canBilling },
     { label: 'Employees & Profile', href: '/portal/employees', icon: Users, show: true },
     { label: 'Operations & Vault', href: '/portal/operations', icon: FolderLock, show: true },
