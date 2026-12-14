@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth-context';
 interface Notif { _id: string; title: string; message: string; link: string; read: boolean; createdAt: string; }
 
 export default function PortalLayout({ children }: { children: React.ReactNode }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, loading, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
