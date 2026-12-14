@@ -120,7 +120,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
   const navItems = [
     { label: 'Command Center', href: '/portal', icon: LayoutDashboard, show: true },
-    { label: 'Co-Founder Master DB', href: '/portal/admin', icon: Database, show: isCoFounder },
+    { label: 'Co-Founder Master DB', href: '/portal/cofounder-admin', icon: Database, show: isCoFounder },
     { label: 'Offer Letters & Approval', href: '/portal/offer-letter', icon: FileText, show: canOffers },
     { label: 'Leaves & Approvals', href: '/portal/leaves', icon: CalendarCheck, show: true },
     { label: 'Billing & GST (QS9400)', href: '/portal/billing', icon: Receipt, show: canBilling },
