@@ -24,7 +24,8 @@ const LeaveSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const LeaveModel = mongoose.models.LeaveRequest || mongoose.model('LeaveRequest', LeaveSchema);
+const LeaveModel: mongoose.Model<any> =
+  mongoose.models.LeaveRequest || mongoose.model('LeaveRequest', LeaveSchema);
 
 export async function GET(req: Request) {
   try {
@@ -34,8 +35,8 @@ export async function GET(req: Request) {
     const role = searchParams.get('role');
 
     const canApprove = ['cofounder', 'ceo', 'hr', 'manager'].includes((role || '').toLowerCase());
-    const query = canApprove ? {} : email ? { employeeEmail: email } : {};
-    const leaves = await LeaveModel.find(query).sort({ createdAt: -1 }).lean();
+    const filter: Record<string, any> = canApprove ? {} : email ? { employeeEmail: email } : {};
+    const leaves = await LeaveModel.find(filter).sort({ createdAt: -1 }).lean();
     return NextResponse.json(leaves);
   } catch (err: any) {
     return NextResponse.json({ error: err.message || 'Failed to load leaves' }, { status: 500 });
@@ -69,7 +70,7 @@ export async function PATCH(req: Request) {
     const updated = await LeaveModel.findByIdAndUpdate(
       body.id,
       { status: body.status, reviewedBy: body.reviewedBy || 'Co-Founder' },
-      { new: true }
+      { returnDocument: 'after' }
     ).lean();
     return NextResponse.json(updated);
   } catch (err: any) {
