@@ -5,8 +5,6 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Bell,
-  Briefcase,
-  Building2,
   CalendarCheck,
   Database,
   FileText,
@@ -15,7 +13,6 @@ import {
   LogOut,
   Menu,
   Receipt,
-  Shield,
   Users,
   Wallet,
   X,
@@ -26,8 +23,6 @@ interface PortalUser {
   name: string;
   email: string;
   role: string;
-  department?: string;
-  designation?: string;
 }
 
 interface NotificationItem {
@@ -35,7 +30,6 @@ interface NotificationItem {
   title: string;
   message: string;
   read?: boolean;
-  createdAt?: string;
 }
 
 export default function PortalLayout({ children }: { children: React.ReactNode }) {
@@ -83,10 +77,9 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
   }
 
   const isCoFounder = user.role === 'cofounder' || user.role === 'ceo';
-  const unreadCount = notifications.filter((n) => !n.read).length;
-
-    const canBilling = ['cofounder', 'ceo', 'finance', 'manager'].includes(user.role);
+  const canBilling = ['cofounder', 'ceo', 'finance', 'manager'].includes(user.role);
   const canOffers = ['cofounder', 'ceo', 'hr', 'manager'].includes(user.role);
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   const navItems = [
     { label: 'Command Center', href: '/portal', icon: LayoutDashboard, show: true },
@@ -101,7 +94,6 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
   return (
     <div className="relative flex min-h-screen w-full overflow-x-hidden bg-[#09090b] text-zinc-100">
-      {/* Mobile Backdrop */}
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
@@ -109,7 +101,6 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
         />
       )}
 
-      {/* Sidebar (Slide-over Drawer on Mobile, Fixed Rail on Desktop) */}
       <aside
         className={`fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-zinc-800/90 bg-[#0d0d11] transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
@@ -175,7 +166,6 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
         </div>
       </aside>
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-zinc-800/90 bg-[#0d0d11]/95 px-4 backdrop-blur md:px-8">
           <div className="flex min-w-0 items-center gap-3">
