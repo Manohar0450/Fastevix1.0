@@ -41,7 +41,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = (u: AuthUser) => {
     setUser(u);
-    localStorage.setItem('fastevix_user', JSON.stringify(u));
+    ((k, v) => { if (typeof window !== 'undefined') { (window as any).__FASTEVIX_TAB_AUTH__ = true; sessionStorage.setItem(k, v); } localStorage.setItem(k, v); })('fastevix_user', JSON.stringify(u));
   };
 
   const logout = () => {

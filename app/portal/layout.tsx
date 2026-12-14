@@ -53,7 +53,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
     // If page was reloaded (in-memory tab flag is false/missing), redirect immediately to main page
     const isTabAuthenticated = Boolean((window as any).__FASTEVIX_TAB_AUTH__);
-    const raw = sessionStorage.getItem('fastevix_user');
+    const raw = sessionStorage.getItem('fastevix_user') || localStorage.getItem('fastevix_user');
 
     if (!isTabAuthenticated || !raw) {
       forceExitToMain();
